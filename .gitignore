@@ -1,0 +1,17 @@
+# Local dependencies and generated files
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.tsbuildinfo
+
+# Downloaded weights and temporary user images
+/backend/models/
+/backend/temp/
+
+# Local configuration
+.env
+.env.*
+!.env.example

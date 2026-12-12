@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f4f3ee;
+  --bg-secondary: #eae9e2;
+  --accent: #354a24;
+  --accent-soft: #d4e8b5;
+  --accent-ink: #f4f3ee;
+  --text-primary: #101110;
+  --text-secondary: #5c615a;
+  --border: #d1d4cc;
+  --glass-bg: rgba(244, 243, 238, 0.76);
+  --glass-border: rgba(16, 17, 16, 0.1);
+}
+
+:root.dark {
+  --bg-primary: #101110;
+  --bg-secondary: #191b19;
+  --accent: #d4e8b5;
+  --accent-soft: #d4e8b5;
+  --accent-ink: #101110;
+  --text-primary: #f4f3ee;
+  --text-secondary: #969a94;
+  --border: #2b302b;
+  --glass-bg: rgba(25, 27, 25, 0.72);
+  --glass-border: rgba(244, 243, 238, 0.08);
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+  overflow-x: hidden;
+}
+
+.theme-transition,
+.theme-transition * {
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    color 0.3s ease;
+}
+
+/* Subtle photographic film-grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Selective liquid-glass surfaces for floating HUD & navigation */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 48px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* Transparency checkerboard for alpha-channel PNG/WebP previews */
+.canvas-checkerboard {
+  background-image:
+    linear-gradient(45deg, rgba(150, 154, 148, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(150, 154, 148, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(150, 154, 148, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(150, 154, 148, 0.08) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Range input styling */
+input[type='range'].resolve-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  outline: none;
+  border-radius: 999px;
+}
+input[type='range'].resolve-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+  transition: transform 0.15s ease;
+}
+input[type='range'].resolve-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
